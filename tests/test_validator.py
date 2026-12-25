@@ -1,9 +1,9 @@
 from hk_validator.validator import HKCompanyValidator
 
 def test_cr_validation():
-    res = HKCompanyValidator.validate_cr_number("2837074")
+    res = HKCompanyValidator.validate_cr_number("2442486")
     assert res["valid"] is True
-    assert res["formatted"] == "02837074"
+    assert res["formatted"] == "02442486"
     assert res["is_padded"] is True
 
     res2 = HKCompanyValidator.validate_cr_number("12345678")

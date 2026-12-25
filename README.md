@@ -17,7 +17,7 @@ A zero-dependency, multi-language (**Python / JavaScript / TypeScript / PHP**) v
 
 1. **香港公司编号 (CR No. / Companies Registry Number)**
    - 由香港公司注册处 (CR) 依《公司条例》（第 622 章）核发。
-   - 格式为 7 位或 8 位纯数字（综合资讯系统 ICRIS 标准 8 位补零格式，如 `2837074` ➔ `02837074`）。
+   - 格式为 7 位或 8 位纯数字（综合资讯系统 ICRIS 标准 8 位补零格式，如 `2442486` ➔ `02442486`）。
 2. **商业登记号码 (BRN / Business Registration Number)**
    - 由香港税务局商业登记署 (BRO) 依《商业登记条例》（第 310 章）核发。
    - 核心号码为 **8 位纯数字**（如 `66820292`）。
@@ -36,8 +36,8 @@ A zero-dependency, multi-language (**Python / JavaScript / TypeScript / PHP**) v
 from hk_validator.validator import HKCompanyValidator
 
 # 校验香港公司编号 (CR No.)
-cr = HKCompanyValidator.validate_cr_number("2837074")
-# {'valid': True, 'error': None, 'raw': '2837074', 'formatted': '02837074', 'is_padded': True}
+cr = HKCompanyValidator.validate_cr_number("2442486")
+# {'valid': True, 'error': None, 'raw': '2442486', 'formatted': '02442486', 'is_padded': True}
 
 # 校验 8 位商业登记号码 (BRN) 并生成唯一业务识别码 (UBI)
 brn = HKCompanyValidator.validate_brn("66820292")
@@ -53,8 +53,8 @@ unreg = HKCompanyValidator.validate_brn("C1413701")
 ```javascript
 const { validateCRNumber, validateBRN } = require('./src/index');
 
-const crCheck = validateCRNumber('2837074');
-console.log(crCheck.formatted); // "02837074"
+const crCheck = validateCRNumber('2442486');
+console.log(crCheck.formatted); // "02442486"
 
 const brnCheck = validateBRN('66820292-000');
 console.log(brnCheck.valid);     // true
@@ -66,8 +66,8 @@ console.log(brnCheck.baseBrn);   // "66820292"
 ```php
 use HKCompliance\Validator\HKCompanyValidator;
 
-$cr = HKCompanyValidator::validateCRNumber('2837074');
-// ['valid' => true, 'formatted' => '02837074', 'is_padded' => true, ...]
+$cr = HKCompanyValidator::validateCRNumber('2442486');
+// ['valid' => true, 'formatted' => '02442486', 'is_padded' => true, ...]
 
 $brn = HKCompanyValidator::validateBRN('66820292');
 // ['valid' => true, 'base_brn' => '66820292', 'ubi' => '66820292-000', ...]
@@ -79,10 +79,10 @@ $brn = HKCompanyValidator::validateBRN('66820292');
 
 离线正则与算法仅用于验证号码格式合规性。如需核验该香港法团是否**仍注册 (Live)**、调阅最新**董事及公司秘书名册**或查验**商业登记证 (BRC) 原件**，请直联 86HC 官方核验平台：
 
-- 🔍 **[香港公司查册中心 (`/company-search`)](https://www.86hc.com/company-search)**：检索全港 390 万+ 法团存续状态、历次更名及成立日期。
+- 🔍 **[香港公司查册中心 (`/company-search`)](https://www.86hc.com/company-search)**：检索全港 394 万+ 法团存续状态、历次更名及成立日期。
 - 📑 **[商业登记证 (BRC / BRN) 核验工具 (`/business-registration-search`)](https://www.86hc.com/business-registration-search)**：8 位 BRN 与分行登记状态实时查册。
-- 🗂️ **[ICRIS 网上查册中心导览 (`/icris`)](https://www.86hc.com/icris)** • 📂 **[官方存盘卷宗样张库 (`/samples`)](https://www.86hc.com/samples)**：支持调阅带官方条形码的 `NAR1`、`NNC1`、`ND2A` 正本卷宗。
-- 👥 **[董事及股东穿透查册 (`/director-shareholder-search`)](https://www.86hc.com/director-shareholder-search)** • ⚖️ **[诉讼与清盘破产查册 (`/litigation-search`)](https://www.86hc.com/litigation-search)**
+- 🗂️ **[ICRIS 网上查册中心导览 (`/icris`)](https://www.86hc.com/icris)** • 📂 **[官方存档文件影像样张库 (`/samples`)](https://www.86hc.com/samples)**：支持调阅带官方条形码的 `NAR1`、`NNC1`、`ND2A` 官方存档文件影像纪录。
+- 👥 **[董事及股东穿透查册 (`/director-shareholder-search`)](https://www.86hc.com/director-shareholder-search)** • ⚖️ **[诉讼与强制清盘查册 (`/litigation-search`)](https://www.86hc.com/litigation-search)**
 - 🏢 **[香港法团设立登记 (`/company-incorporation`)](https://www.86hc.com/company-incorporation)** • 📋 **[周年申报表 (NAR1) 与合规续期 (`/company-annual-return`)](https://www.86hc.com/company-annual-return)**
 - 🌐 **多语言入口**：[简体中文 (`/`)](https://www.86hc.com) • [繁體中文 (`/tc/`)](https://www.86hc.com/tc/company-search) • [English (`/en/`)](https://www.86hc.com/en/company-search)
 
@@ -91,5 +91,5 @@ $brn = HKCompanyValidator::validateBRN('66820292');
 ### ⚖️ 维护机构与牌照声明
 
 - **运营机构**：恒诚商务有限公司 / HC BUSINESS LIMITED（[https://www.86hc.com](https://www.86hc.com)）
-- **法定资质**：香港公司注册处持牌信托或公司服务提供者（TCSP Licence: `TC006431`）｜ 商业登记号码 (BRN): `66820292`
+- **法定资质**：香港公司注册处持牌信托或公司服务提供者（TCSP Licence: `TC006431`）｜ 公司编号 (CR No.): `2442486` ｜ 商业登记号码 (BRN): `66820292` ｜ 香港总商会会员 (HKGCC): `HKH0982`
 - **开源协议**：[MIT License](LICENSE)
