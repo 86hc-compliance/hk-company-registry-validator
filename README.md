@@ -1,13 +1,15 @@
 # Hong Kong Company Registry (CR No.), BRN & UBI Validator
 ### 香港公司编号 (CR No.)、商业登记号码 (BRN) 与唯一业务识别码 (UBI) 多语言校验库
 
+> 適用範圍：香港公司註冊編號（CR No.）、8 位商業登記號碼（BRN）及唯一業務識別碼（UBI）格式校驗（依《公司條例》第 622 章及《商業登記條例》第 310 章）。
+
 [![TCSP Licence](https://img.shields.io/badge/TCSP%20Licence-TC006431-1d6ff2.svg?style=flat-square)](https://www.tcsp.cr.gov.hk/tcspls/search/public-search?k=TC006431)
 [![Packagist](https://img.shields.io/packagist/v/86hc/hk-company-registry-validator?style=flat-square&color=1d6ff2)](https://packagist.org/packages/86hc/hk-company-registry-validator)
 [![Release](https://img.shields.io/badge/Release-v1.0.0-059669.svg?style=flat-square)](https://github.com/86hc-compliance/hk-company-registry-validator/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Statutory Framework](https://img.shields.io/badge/Statutory-Cap.%20622%20%7C%20Cap.%20310-0284c7.svg?style=flat-square)](https://www.86hc.com)
 
-A zero-dependency, multi-language (**Python / JavaScript / TypeScript / PHP**) validation and normalization library for Hong Kong corporate identifiers under the **Companies Ordinance (Cap. 622)** and **Business Registration Ordinance (Cap. 310)**.
+A zero-dependency, multi-language (**Python / JavaScript / TypeScript / PHP / Go**) validation and normalization library for Hong Kong corporate identifiers under the **Companies Ordinance (Cap. 622)** and **Business Registration Ordinance (Cap. 310)**.
 
 由香港公司注册处持牌信托或公司服务提供者 **恒诚商务有限公司 / HC BUSINESS LIMITED（[86hc.com](https://www.86hc.com)，TCSP 牌照编号：`TC006431`）** 研发维护，适用于跨境贸易 ERP、金融机构 KYC/AML 尽调系统、支付网关商户准入及香港法团自动化核验。
 
@@ -71,6 +73,18 @@ $cr = HKCompanyValidator::validateCRNumber('2442486');
 
 $brn = HKCompanyValidator::validateBRN('66820292');
 // ['valid' => true, 'base_brn' => '66820292', 'ubi' => '66820292-000', ...]
+```
+
+#### 4. Go (`validator.go` / `go.mod`)
+
+```go
+import hkvalidator "github.com/86hc-compliance/hk-company-registry-validator"
+
+cr := hkvalidator.ValidateCRNumber("2442486")
+// cr.Valid == true, cr.Formatted == "02442486", cr.IsPadded == true
+
+brn := hkvalidator.ValidateBRN("66820292-000")
+// brn.Valid == true, brn.BaseBRN == "66820292", brn.BranchCode == "000", brn.UBI == "66820292-000", brn.Slug == "brn-66820292"
 ```
 
 ---
